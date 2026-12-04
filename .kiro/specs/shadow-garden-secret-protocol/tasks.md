@@ -93,3 +93,22 @@
   - [ ] 13.2 Deploy to a public static host (e.g. GitHub Pages) and add the URL to the README
   - [ ] 13.3 Record a demo video under 3 minutes
   - [ ] 13.4 Write the Kiro usage section from real Kiro sessions
+
+- [ ] 14. System Window UI
+  - [ ] 14.1 Glass system windows, brackets, scan-lines, blur and Lite fallbacks
+  - [ ] 14.2 Pop-up queue, typewriter, chime and the Daily Quest notification
+  - [ ] 14.3 Daily Protocol quest window with live midnight countdown
+  - [ ] 14.4 Status Window, stat points and the `+` spend buttons
+  - [ ] 14.5 LEVEL UP pop-up with flash and ring
+  - [ ] 14.6 Penalty Zone theme and catch-up quest
+  - Details and requirement links: `.kiro/specs/system-window-ui/tasks.md`
+  - _Requirements: see `system-window-ui/requirements.md` R1–R7_
+
+- [ ] 15. Mana Armory
+  - [ ] 15.1 Lifetime mana and wallet, credit-once mana, state migration
+  - [ ] 15.2 Costume table and costume variables in Shadow Mode
+  - [ ] 15.3 Shadow Armory section, previews, two-tap buy and equip
+  - [ ] 15.4 Ember and frost overlays with Lite and reduced-motion handling
+  - [ ] 15.5 Costume colour in chat badges and presence
+  - Details and requirement links: `.kiro/specs/mana-armory/tasks.md`
+  - _Requirements: see `mana-armory/requirements.md` R1–R6_

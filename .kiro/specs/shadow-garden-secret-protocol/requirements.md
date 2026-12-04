@@ -90,7 +90,7 @@ All progress (XP, stats, streaks, unlocked ranks, today's checklist, settings) p
 
 ### Acceptance Criteria
 1. THE SYSTEM SHALL track **Flexibility**, **Strength**, **Balance** XP and **Shadow Mana** (total XP).
-2. WHEN a quest is checked, THE SYSTEM SHALL add its XP to its stat and to Shadow Mana and show a floating "+XP" toast. WHEN it is unchecked the same day, THE SYSTEM SHALL subtract it.
+2. WHEN a quest is checked, THE SYSTEM SHALL add its XP to its stat and to Shadow Mana and show a floating "+XP" toast. WHEN it is unchecked the same day, THE SYSTEM SHALL subtract it. *(Superseded for Shadow Mana by Revision 7 of the design: Shadow Mana never decreases. See `.kiro/specs/mana-armory/requirements.md` R1.)*
 3. Each stat SHALL show a level (every 150 XP) and a progress bar to the next level.
 4. WHEN all daily quests are complete, THE SYSTEM SHALL award a one-time daily clear bonus of `100 + 10 × streak` Shadow Mana.
 

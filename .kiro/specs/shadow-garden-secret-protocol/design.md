@@ -185,3 +185,27 @@ The layout now copies the structure of a mobile fitness-RPG HUD. Both themes use
 - Saving waits 300 ms and is flushed on `pagehide` or when the page is hidden.
 - The Lite effects toggle removes glows, filters and pulses. It starts on when `navigator.deviceMemory ≤ 2`. The tab bar's blur was replaced with an opaque background.
 - Not done, on purpose: storing chat messages in one record per day. The store is last-writer-wins, so two people posting at the same moment would overwrite each other's messages.
+
+## Revision 6: System Window UI
+
+Full spec: `.kiro/specs/system-window-ui/`.
+
+- **System windows.** In Shadow Mode every `.card` and the modal become translucent navy glass with a glowing cyan border, four-corner brackets (`::before`), faint scan-lines (`::after`) and a backdrop blur. The blur is skipped on the scrolling quest carousel and removed by Lite effects. The tab bar keeps its opaque background from Revision 5.
+- **Daily Quest notification.** The first open of each game day shows a `[ NOTIFICATION ]` pop-up with typewriter text and a synthesized chime. It respects the Sound setting and `prefers-reduced-motion`, and waits in a pop-up queue behind the Awakening overlay and the rank-up modal. `S.notifDay` records the day it was shown.
+- **Quest window.** In Shadow Mode the Daily Protocol card lists `Flexibility [done/target]`, `Splits [...]`, `Strength [...]` and a red penalty warning with a live countdown to midnight. The countdown runs on one interval that exists only while the Home tab is visible in Shadow Mode.
+- **Status Window.** The Ascent stats card shows Level (`floor(mana / 150) + 1`), Title (current rank), Energy (today's completed exercises) and Mana (progress in the level) bars, and the FLX, STR, BAL stats.
+- **Stat points.** Each level gives 3 points, spent with `+` buttons. `S.hiLevel` records the highest level rewarded, so un-ticking and re-ticking cannot farm points. State: `S.alloc`, `S.hiLevel`.
+- **LEVEL UP pop-up.** A flash and an expanding ring, queued like the other pop-ups.
+- **Penalty Zone.** If the previous day was missed, `S.pen.on` turns on at day rollover. `shadow()` then returns true and `html.zone-penalty` swaps the palette to red until a catch-up quest (20 squats, 30 s plank) is done. It gives no mana and does not block any tab.
+- **Loader safety.** The state loader runs before the helper functions exist, so fix-ups that need helpers run in `fixState()` after they are defined.
+
+## Revision 7: Mana Armory
+
+Full spec: `.kiro/specs/mana-armory/`.
+
+- **Lifetime and wallet.** `S.mana` is now lifetime mana: it only increases, and drives rank and level. A new `S.spent` holds mana spent in the Armory, and the wallet is `S.mana − S.spent`. Old saves have `spent = 0`, so the wallet equals lifetime mana.
+- **Credit once.** Each exercise pays mana once per game day (`S.credited`). Un-ticking an exercise no longer subtracts mana, and re-ticking pays nothing. Stat XP and daily XP behave as before. This replaces the old "unchecking subtracts it" rule.
+- **Shadow Armory.** A section on the Ascent tab lists four costumes with inline SVG previews: Abyssal Purple (free), Crimson Moon (300, ember overlay), Frost Monarch (600, frost vignette) and Golden Eclipse (1000, needs S-Rank). Buying takes two taps and is permanent. State: `S.spent`, `S.owned`, `S.costume`.
+- **Costumes.** An equipped costume sets colour variables on `<html>` in Shadow Mode only. Mob Mode and the Penalty Zone are unaffected.
+- **Overlays.** Embers (max 16 CSS-animated dots) and a frost vignette. Lite effects hides both. Reduced motion hides the embers and makes the vignette static.
+- **Chat.** Messages and presence carry `col`, the costume accent colour, for the badge. The default costume sends none. The value is validated as `#rrggbb` before use.
