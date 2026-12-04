@@ -4,7 +4,7 @@
 
 By day it's a forgettable "Background Mob" stretching checklist. Clear every daily quest and the UI goes through a **Shadow Awakening**: it sheds its costume and becomes a dark-fantasy RPG system interface with ranks, stats, streaks and a Guild.
 
-**Live demo:** _add your GitHub Pages / Netlify URL here_ · **Video (< 3 min):** _add link_
+**Live demo:** https://cheetah-25.github.io/shadow-garden/ · **Video (< 3 min):** _add link_
 
 ## Features
 - **Dual-identity UI.** Mob Mode (plain, pastel) ↔ Shadow Mode (obsidian `#0a0a0f`, neon purple, crimson, cyan HUD lines), with an animated "I am… ATOMIC." transformation.
@@ -28,14 +28,26 @@ Open `index.html` in any modern browser, or serve the folder with any static hos
 1. Settings → **Complete all quests** → watch the Awakening.
 2. Press **New Day** several times, completing all quests each day. Ranks unlock on days 1, 2, 4 and 7.
 3. Routines → start a hold timer. It switches sides by itself.
+4. Ascent → spend stat points, then buy a costume in the Shadow Armory with mana.
+5. Press New Day twice without clearing to see the Penalty Zone.
 
 ## How Kiro was used
-_Write this from your own Kiro sessions, with screenshots:_
-- **Specs:** `.kiro/specs/shadow-garden-secret-protocol/` (requirements → design → tasks). Which tasks did you run through Kiro's spec workflow?
-- **Steering:** `.kiro/steering/` (product, tech, structure). What did they change in Kiro's output?
-- **Agent hooks:** _e.g. a hook that updates tasks.md or checks file size when index.html is saved._
-- **MCP:** _e.g. a browser/Playwright MCP to screenshot both themes._
-- **Vibe coding:** _which features came from conversation with Kiro._
+- **Steering.** `.kiro/steering/` (`product.md`, `tech.md`, `structure.md`) sets the rules: a single dependency-free HTML file, saving through `save()`, rendering only the visible tab, Mob/Shadow copy pairs, and specs kept under `.kiro/specs/`. Kiro read them and moved its new specs into the repo by itself.
+- **Specs.** Kiro wrote two new specs, each with `requirements.md`, `design.md` and `tasks.md`:
+  - `system-window-ui`: glass System windows, the [NOTIFICATION] Daily Quest pop-up, the quest window with counters, a Status Window with stat points, the LEVEL UP pop-up and the Penalty Zone.
+  - `mana-armory`: lifetime mana vs. a spendable wallet, and the Shadow Armory costumes.
+
+  Before building, it checked both specs against the real `index.html` and the original spec, then added Revision 6 and 7 notes and tasks 14 and 15 to `shadow-garden-secret-protocol`.
+- **Kiro improved the design.** Kiro made these calls itself:
+  - It found that the code loading saved progress runs before the helper functions exist. Calling a helper from there would have wiped saves, so it moved the fix-ups into a new `fixState()`.
+  - It made lifetime mana never decrease, and each exercise pay once per day, so un-ticking can't be used to farm or lose mana.
+  - It queued the new pop-ups behind the rank-up window.
+  - It left the scrolling carousel cards without a blur, which keeps scrolling smooth.
+- **Autonomous agent run.** In Autonomous mode Kiro implemented both specs in about 15 minutes. It checked the page in headless Chromium after each step, then committed and pushed each piece separately:
+  - `cf6cc12`: specs
+  - `8ae0ccf`: system-window-ui
+  - `0271df6`: mana-armory
+- **Spec-driven history.** The original spec (requirements → design → tasks, revisions 1–7) documents every feature and decision from the first prototype to the Guild chat and the Armory.
 
 ## License
 MIT. See `LICENSE`.
