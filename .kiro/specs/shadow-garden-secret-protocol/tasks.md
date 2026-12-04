@@ -119,3 +119,4 @@
   - [x] 16.3 Breakthrough pop-up (combined list, shard burst, chime, vibration) in the pop-up queue
   - [x] 16.4 Breakthroughs card on Ascent with next targets and earned history
 - [x] 17. History lists Day 1 first, with a newest-first toggle
+- [x] 18. Installable mobile app (PWA): web manifest, home-screen icons, offline service worker (GitHub Pages only, not registered inside the claude.ai sandbox), iOS status-bar and safe-area handling

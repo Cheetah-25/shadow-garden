@@ -24,6 +24,11 @@ By day it's a forgettable "Background Mob" stretching checklist. Clear every dai
 ## Run it
 Open `index.html` in any modern browser, or serve the folder with any static host. No build step.
 
+## Install it on your phone
+The live demo is an installable app (PWA): an icon on your home screen, full-screen launch and offline support.
+- **iPhone (Safari):** open the live demo → **Share** → **Add to Home Screen**.
+- **Android (Chrome):** open the live demo → **⋮** menu → **Install app** (or **Add to Home screen**).
+
 ## Demo script (for judges)
 1. Settings → **Complete all quests** → watch the Awakening.
 2. Press **New Day** several times, completing all quests each day. Ranks unlock on days 1, 2, 4 and 7.

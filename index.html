@@ -2,7 +2,15 @@
 <html lang="en" class="mode-mob">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shadow Garden">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Shadow Garden: Secret Protocol</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +33,7 @@ button,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mode-shadow :focus-visible{outline-color:var(--cy)}
-.app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;background:var(--app);padding:14px 16px calc(96px + env(safe-area-inset-bottom))}
+.app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;background:var(--app);padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
 @media(min-width:520px){.app{border-inline:1px solid var(--line)}}
 .mode-shadow .app{box-shadow:0 0 80px -30px var(--glow)}
 .lab{font-size:11px;color:var(--mute);letter-spacing:.08em}
@@ -1268,6 +1276,8 @@ document.addEventListener('visibilitychange',()=>{
  const d=S.day;syncCalendar();if(S.day!==d){render();maybeNotif()}else syncClock();if(runId)wake(true);
 });
 fixState();if(!S.bt||typeof S.bt!=='object')checkBreak(true);syncCalendar();render();maybeNotif();
+/* installable app: register the service worker only on a real https host (GitHub Pages), never inside the claude.ai sandbox */
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
 /* ---------- chat (shared db + live room) ---------- */
 function unread(){return CH.msgs.filter(m=>m.t>(S.chatSeen||0)&&m.by!==CH.me).length}
 function markSeen(){const last=CH.msgs.length?CH.msgs[CH.msgs.length-1].t:0;if(last>(S.chatSeen||0)){S.chatSeen=last;save()}}
