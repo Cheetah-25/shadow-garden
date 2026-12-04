@@ -140,3 +140,19 @@ All progress (XP, stats, streaks, unlocked ranks, today's checklist, settings) p
 8. IF the viewer cannot post (view-only access), THE SYSTEM SHALL show the chat read-only with an explanation. IF the shared store is unavailable (e.g. the file is opened locally), THE SYSTEM SHALL say the chat works on claude.ai, and the rest of the app SHALL keep working.
 9. Message text SHALL be rendered as plain text only, never as HTML.
 10. Old messages SHALL be pruned to the newest 400 when an editor opens the page.
+
+## Requirement 16 — Endless Progression & Breakthroughs
+
+**User Story:** As a user, I want progress that never ends, with major breakthroughs celebrated, so there's always a next goal.
+
+### Acceptance Criteria
+1. THE SYSTEM SHALL have no final rank. After Shadow Sovereign (3200 mana), every further 2000 lifetime mana SHALL add an Ascension (I, II, III …), shown in the rank header with a progress bar to the next one. The text "Maximum rank" SHALL never appear.
+2. THE SYSTEM SHALL celebrate each Breakthrough once, with a full-screen gold pop-up showing a shard burst, a short vibration and a chime. Breakthroughs earned at the same moment SHALL be combined into one pop-up.
+3. Breakthroughs SHALL include:
+   - the first full clear of each module (A, B and C, where B is "Pancake Path Complete");
+   - best-streak milestones at 3, 7, 14, 21, 30, 50, 75 and 100 days, then every 50 days;
+   - all-time cleared days at 5, 10, 25, 50, 75 and 100, then every 50;
+   - every 5th level;
+   - every Ascension.
+4. Saves made before this feature SHALL record the Breakthroughs they have already earned silently, with no burst of old pop-ups.
+5. The Ascent tab SHALL show a Breakthroughs card: the next streak, cleared-days and level milestones (plus the next Ascension once at S-Rank), followed by the earned ones with the day each was earned.

@@ -479,6 +479,29 @@ html.zone-penalty .toast{background:#1a0a10}
 @keyframes caret{50%{opacity:0}}
 .pop .pbtn{display:block;margin-left:auto;min-height:44px;min-width:120px;padding:8px 18px;border:1px solid var(--pc);border-radius:4px;background:color-mix(in srgb,var(--pc) 16%,transparent);color:#fff;font:700 13px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
 #lvl .pwin{text-align:center}
+#bt .pwin{--pc:#f5b301;text-align:center;overflow:hidden}
+#bt .btk{margin-top:6px;font:800 13px "JetBrains Mono",monospace;letter-spacing:.35em;color:var(--pc)}
+#bt h3{margin:8px 0 12px;font:800 clamp(24px,6vw,32px)/1.15 "Cinzel",Georgia,serif;color:#fff;text-shadow:0 0 18px var(--pc),0 0 40px #a855f7}
+#bt .btl{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;text-align:left}
+#bt .btl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border:1px solid color-mix(in srgb,var(--bc) 55%,transparent);border-radius:6px;background:color-mix(in srgb,var(--bc) 12%,transparent);color:#e2e8f0;font-size:13px}
+#bt .btl b{display:block;color:var(--bc);font-size:14px}
+#bt .btl i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bc);color:#07070c;font-weight:800;font-size:15px;box-shadow:0 0 14px var(--bc)}
+#bt .pbtn{margin:0 auto}
+.burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.burst span{position:absolute;left:0;top:0;width:8px;height:22px;border-radius:3px;background:var(--c);opacity:0;transform:rotate(var(--a)) translateY(0)}
+#bt.go .burst span{animation:shard 1.4s cubic-bezier(.15,.7,.3,1) var(--d) forwards}
+@keyframes shard{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(-1*var(--r))) scale(1)}}
+#bt.go .pwin{animation:btin .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes btin{from{transform:scale(.7);opacity:0}}
+.lite #bt .burst{display:none}
+.endless{margin:-2px 0 10px;font-size:12px;color:var(--mute)}
+#btCard .bth{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#btCard ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+#btCard li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;padding:6px 8px;border-radius:6px;border:1px solid color-mix(in srgb,var(--bc) 40%,transparent);background:color-mix(in srgb,var(--bc) 8%,transparent)}
+#btCard li i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bc);color:#07070c;font-weight:800;font-size:12px}
+#btCard li.next{opacity:.7;border-style:dashed}
+#btCard li.next i{background:transparent;border:1px dashed var(--bc);color:var(--bc)}
+#btCard .d{font-size:11px;color:var(--mute);white-space:nowrap}
 #lvl h3{margin:6px 0 2px;font:800 34px/1.1 "Cinzel",Georgia,serif;letter-spacing:.12em;color:#fff;text-shadow:0 0 18px var(--pc)}
 #lvl .lvn{font:800 22px/1.2 "JetBrains Mono",monospace;color:var(--pc);margin:4px 0}
 #lvl p{margin:0 0 14px;color:#cbd5e1}
@@ -555,7 +578,9 @@ html.zone-penalty .toast{background:#1a0a10}
  <section class="view" id="v-ascent" hidden aria-label="Ascent">
   <div class="card hud" id="statCard"></div>
   <div class="card hud" id="armory" aria-label="Shadow Armory"></div>
+  <div class="card hud" id="btCard" aria-label="Breakthroughs"></div>
   <h2 class="sec"><span class="m">Levels</span><span class="s">Shadow Ranks</span></h2>
+  <p class="endless"><span class="m">There is no last level. After S-Rank, every 2,000 points is a new Ascension.</span><span class="s">There is no final rank. Beyond S, every 2,000 mana is a new Ascension.</span></p>
   <ol class="ladder" id="ladder"></ol>
  </section>
 
@@ -611,6 +636,10 @@ html.zone-penalty .toast{background:#1a0a10}
 </div>
 <div class="pop" id="notif" hidden role="dialog" aria-modal="true" aria-labelledby="nTag" aria-describedby="nFull">
  <div class="pwin" id="nBox"><div class="ptag" id="nTag">[ NOTIFICATION ]</div><p class="pbody" id="nBody" aria-hidden="true"></p><p class="vh" id="nFull"></p><button class="pbtn" id="nClose" type="button">Accept</button></div>
+</div>
+<div class="pop" id="bt" hidden role="dialog" aria-modal="true" aria-labelledby="btT">
+ <div class="burst" id="btBurst" aria-hidden="true"></div>
+ <div class="pwin"><div class="ptag">[ SYSTEM ]</div><div class="btk" id="btK">BREAKTHROUGH</div><h3 id="btT"></h3><ul class="btl" id="btL"></ul><button class="pbtn" id="btClose" type="button">Claim</button></div>
 </div>
 <div class="pop" id="lvl" hidden role="dialog" aria-modal="true" aria-labelledby="lvT">
  <div class="flash"></div><div class="lring"></div>
@@ -796,18 +825,75 @@ function award(ex,sign,quiet){
  if(!quiet)toast(sign>0?(paid?(shadow()?`+${ex.xp} ${STATS[ex.stat].a} EXP`:`+${ex.xp} ${STATS[ex.stat].n}`):`${STATS[ex.stat].a} · mana already paid today`):`−${ex.xp} ${STATS[ex.stat].n}`,sign<0);
  checkRanks();
 }
-function checkRanks(){for(const r of RANKS)if(S.mana>=r.min&&!S.unlocked.includes(r.id)){S.unlocked.push(r.id);rankQ.push(r)}checkLevel();if(!ovBusy){flushRanks();setTimeout(pump,0)}}
+function checkRanks(){for(const r of RANKS)if(S.mana>=r.min&&!S.unlocked.includes(r.id)){S.unlocked.push(r.id);rankQ.push(r)}checkLevel();checkBreak(false);if(!ovBusy){flushRanks();setTimeout(pump,0)}}
 function checkLevel(){
  const L=levelOf(S.mana);if(L<=S.hiLevel)return;
  const gained=3*(L-S.hiLevel);S.hiLevel=L;save();
  const q=popQ.find(p=>p.type==='level');
  if(q){q.data.level=L;q.data.gained+=gained}else popQ.push({type:'level',data:{level:L,gained}});
 }
+
+/* ---------- endless ascension + breakthroughs ---------- */
+const ASC_BASE=3200,ASC_STEP=2000;
+const ascOf=m=>m>=ASC_BASE?Math.floor((m-ASC_BASE)/ASC_STEP):0;
+const roman=n=>{const t=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const[v,r]of t)while(n>=v){s+=r;n-=v}return s};
+const STREAK_MS=[3,7,14,21,30,50,75,100];
+const DAYS_MS=[5,10,25,50,75,100];
+const msList=(base,step,upto)=>{const a=base.filter(x=>x<=upto);for(let x=base[base.length-1]+step;x<=upto;x+=step)a.push(x);return a};
+const nextMs=(base,step,cur)=>{for(const x of base)if(x>cur)return x;const last=base[base.length-1];return last+step*Math.max(1,Math.ceil((cur-last+1)/step))};
+const clearedDays=()=>S.log.filter(l=>l.clear).length+(S.bonusDay===S.day?1:0);
+const MODBT={A:['Flexibility Unlocked','Every hold of Module A cleared in one day.','#b26bff'],B:['Pancake Path Complete','All nine split steps in one day, from upright to pancake.','#22d3ee'],C:['Iron Body','Every strength set of Module C in one day.','#ff8a1f']};
+function btCatalog(){
+ const out=[];
+ for(const k of['A','B','C']){const l=EX.filter(e=>e.mod===k);if(l.every(isDone))out.push({id:'mod-'+k,t:MODBT[k][0],s:MODBT[k][1],c:MODBT[k][2],g:k})}
+ for(const n of msList(STREAK_MS,50,S.best))out.push({id:'streak-'+n,t:n+'-Day Streak',s:n+' days in a row. Consistency is the real power.',c:'#ef4444',g:String(n)});
+ for(const n of msList(DAYS_MS,50,clearedDays()))out.push({id:'days-'+n,t:n+' Protocols Cleared',s:n+' full days of training, all time.',c:'#22c55e',g:String(n)});
+ const L=levelOf(S.mana);for(let x=5;x<=L;x+=5)out.push({id:'lv-'+x,t:'Level '+x,s:'Another threshold crossed. Keep climbing.',c:'#38bdf8',g:String(x)});
+ for(let a=1;a<=ascOf(S.mana);a++)out.push({id:'asc-'+a,t:'Ascension '+roman(a),s:'Beyond S-Rank, your shadow grows longer.',c:'#f5b301',g:roman(a)});
+ return out;
+}
+function checkBreak(silent){
+ if(!S.bt||typeof S.bt!=='object')S.bt={};
+ const fresh=btCatalog().filter(b=>!S.bt[b.id]);if(!fresh.length)return;
+ fresh.forEach(b=>S.bt[b.id]=S.day);save();
+ if(silent)return;
+ const q=popQ.find(p=>p.type==='bt');
+ if(q)q.data.push(...fresh);else popQ.push({type:'bt',data:fresh});
+}
+function openBt(list){
+ const n=$('#bt');
+ $('#btK').textContent=list.length>1?list.length+' BREAKTHROUGHS':'BREAKTHROUGH';
+ $('#btT').textContent=list.length>1?'A day to remember':list[0].t;
+ const ul=$('#btL');ul.textContent='';
+ for(const b of list){const li=document.createElement('li');li.style.setProperty('--bc',b.c);const i=document.createElement('i');i.textContent=b.g;const d=document.createElement('div');const t=document.createElement('b');t.textContent=b.t;d.appendChild(t);d.appendChild(document.createTextNode(b.s));li.appendChild(i);li.appendChild(d);ul.appendChild(li)}
+ const cols=['#f5b301','#a855f7','#22d3ee','#ef4444','#22c55e','#ec4899'];
+ $('#btBurst').innerHTML=Array.from({length:28},(_,k)=>`<span style="--a:${Math.round(k*360/28+Math.random()*8)}deg;--r:${140+Math.round(Math.random()*160)}px;--d:${(Math.random()*.25).toFixed(2)}s;--c:${cols[k%cols.length]}"></span>`).join('');
+ popOpen=true;prevFocus=document.activeElement;n.classList.remove('go');n.hidden=false;
+ if(!reduceMotion()){void n.offsetWidth;n.classList.add('go')}
+ buzz([60,40,60,40,180]);$('#btClose').focus();chime('level');
+}
+function closeBt(){$('#bt').hidden=true;$('#bt').classList.remove('go');popClosed()}
+$('#btClose').onclick=closeBt;
+$('#bt').addEventListener('click',e=>{if(e.target.id==='bt')closeBt()});
+function renderBtCard(){
+ const el=$('#btCard');if(!el)return;
+ const all=btCatalog(),got=all.filter(b=>S.bt&&S.bt[b.id]).reverse();
+ const nx=[
+  {t:nextMs(STREAK_MS,50,S.best)+'-Day Streak',s:'best so far '+S.best,c:'#ef4444',g:String(nextMs(STREAK_MS,50,S.best))},
+  {t:nextMs(DAYS_MS,50,clearedDays())+' Protocols Cleared',s:clearedDays()+' so far',c:'#22c55e',g:String(nextMs(DAYS_MS,50,clearedDays()))},
+  {t:'Level '+(Math.floor(levelOf(S.mana)/5)*5+5),s:'now Level '+levelOf(S.mana),c:'#38bdf8',g:String(Math.floor(levelOf(S.mana)/5)*5+5)}
+ ];
+ if(S.mana>=ASC_BASE){const a=ascOf(S.mana)+1;nx.push({t:'Ascension '+roman(a),s:(ASC_BASE+a*ASC_STEP-S.mana)+' mana to go',c:'#f5b301',g:roman(a)})}
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const li=(b,next)=>`<li class="${next?'next':''}" style="--bc:${b.c}"><i>${esc(b.g)}</i><span>${esc(b.t)}</span><span class="d">${next?esc(b.s):'Day '+S.bt[b.id]}</span></li>`;
+ el.innerHTML=`<div class="bth"><span class="lab"><span class="m">Milestones</span><span class="s">[ System ] Breakthroughs</span></span><span class="lab">${got.length} earned</span></div>
+ <ul>${nx.map(b=>li(b,true)).join('')}${got.slice(0,12).map(b=>li(b,false)).join('')}</ul>`;
+}
 /* pop-up queue: notification + level up wait behind the awakening overlay and the rank modal */
 function pump(){
  if(ovBusy||popOpen||!$('#modal').hidden)return;
  const p=popQ.shift();if(!p)return;
- if(p.type==='notif')openNotif();else openLevel(p.data);
+ if(p.type==='notif')openNotif();else if(p.type==='bt')openBt(p.data);else openLevel(p.data);
 }
 function maybeNotif(){if(S.notifDay===S.day)return;S.notifDay=S.day;save();popQ.push({type:'notif'});pump()}
 /* midnight clock: one interval, only while the Home tab is visible in shadow mode */
@@ -939,8 +1025,11 @@ function paint(id){const li=document.querySelector(`.q[data-id="${id}"]`);if(!li
 function renderTop(){
  const r=curRank(),i=RANKS.indexOf(r),nx=RANKS[i+1];
  $('#grade').textContent=GRADE[r.id];$('#rname').textContent=r.n;
- $('#rbar').style.width=(nx?Math.max(0,Math.min(100,(S.mana-r.min)/(nx.min-r.min)*100)):100)+'%';
- $('#rnext').textContent=nx?`${S.mana} / ${nx.min} mana → ${GRADE[nx.id]}-Rank`:'Maximum rank';
+ const asc=ascOf(S.mana);
+ if(!nx&&asc>0)$('#rname').textContent=r.n+' · Ascension '+roman(asc);
+ const aFrom=ASC_BASE+asc*ASC_STEP,aTo=aFrom+ASC_STEP;
+ $('#rbar').style.width=(nx?Math.max(0,Math.min(100,(S.mana-r.min)/(nx.min-r.min)*100)):Math.max(0,Math.min(100,(S.mana-aFrom)/ASC_STEP*100)))+'%';
+ $('#rnext').textContent=nx?`${S.mana} / ${nx.min} mana → ${GRADE[nx.id]}-Rank`:`${S.mana} / ${aTo} mana → Ascension ${roman(asc+1)}`;
  $('#drop').innerHTML=`<p>${r.d}</p>${RANKS.map(k=>`<div class="lab" style="display:flex;justify-content:space-between;padding:3px 0;${S.unlocked.includes(k.id)?'color:var(--ink)':''}"><span>${GRADE[k.id]} · ${k.n}</span><span>${k.min}</span></div>`).join('')}`;
  const st=[['flex','FLX',statVal('flex')],['str','STR',statVal('str')],['bal','BAL',statVal('bal')],['mana','MNA',compact(S.mana)],['streak','STK',S.streak]];
  $('#stats').innerHTML=st.map(([k,a,v])=>`<div class="stat" style="--c:${SICON[k].c}" title="${k==='mana'?'Shadow Mana':k==='streak'?'Streak (days)':STATS[k].n+' level'}">${sico(k)}<span class="v">${a}<b>${v}</b></span></div>`).join('');
@@ -1022,6 +1111,7 @@ function renderArmory(){
  if(keep){const b=document.querySelector(`[data-cos="${keep}"]`);if(b&&!b.disabled)b.focus({preventScroll:true})}
 }
 function renderAscent(){
+ renderBtCard();
  const act=document.activeElement,keep=act&&act.dataset?act.dataset.spend:null;
  const lv=levelOf(S.mana),free=Math.max(0,ptsFree()),r=curRank(),en=nDone();
  const row=k=>{const x=S.xp[k]||0;return `<div class="srow sp" style="--mc:${SICON[k].c}">${sico(k)}<span>${STATS[k].n}</span><span class="bar"><i style="width:${(x%150)/150*100}%"></i></span><b class="val" title="Level ${Math.floor(x/150)+1} + ${S.alloc[k]} points">${statVal(k)}</b><button class="plus" type="button" data-spend="${k}" aria-label="Spend a point on ${STATS[k].n}"${free?'':' disabled'}>+</button></div>`};
@@ -1152,7 +1242,7 @@ $('#eraseBtn').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('arm
  clearTimeout(armT);b.classList.remove('armed');b.textContent='Erase all progress';S=defaults();fixState();armId=null;timers={};runId=null;rankQ=[];popQ=[];stopPlank();slide=0;$('#car').scrollLeft=0;wake(false);save();render();toast('All progress erased')};
 document.addEventListener('keydown',e=>{
  if(popOpen&&e.key==='Tab'){e.preventDefault();(!$('#notif').hidden?$('#nClose'):$('#lvClose')).focus();return}
- if(e.key==='Escape'){if(ovBusy)endOv();else if(popOpen){if(!$('#notif').hidden)closeNotif(true);else closeLevel()}else if(!$('#modal').hidden)$('#mClose').click()}
+ if(e.key==='Escape'){if(ovBusy)endOv();else if(popOpen){if(!$('#notif').hidden)closeNotif(true);else if(!$('#bt').hidden)closeBt();else closeLevel()}else if(!$('#modal').hidden)$('#mClose').click()}
 });
 $('#armory').addEventListener('click',e=>{
  const b=e.target.closest('[data-cos]');if(!b||b.disabled)return;
@@ -1177,7 +1267,7 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){saveNow();if(penT){stopPlank();paintPen()}syncClock();return}
  const d=S.day;syncCalendar();if(S.day!==d){render();maybeNotif()}else syncClock();if(runId)wake(true);
 });
-fixState();syncCalendar();render();maybeNotif();
+fixState();if(!S.bt||typeof S.bt!=='object')checkBreak(true);syncCalendar();render();maybeNotif();
 /* ---------- chat (shared db + live room) ---------- */
 function unread(){return CH.msgs.filter(m=>m.t>(S.chatSeen||0)&&m.by!==CH.me).length}
 function markSeen(){const last=CH.msgs.length?CH.msgs[CH.msgs.length-1].t:0;if(last>(S.chatSeen||0)){S.chatSeen=last;save()}}

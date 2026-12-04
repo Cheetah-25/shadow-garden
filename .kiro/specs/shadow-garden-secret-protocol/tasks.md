@@ -112,3 +112,10 @@
   - [x] 15.5 Costume colour in chat badges and presence
   - Details and requirement links: `.kiro/specs/mana-armory/tasks.md`
   - _Requirements: see `mana-armory/requirements.md` R1–R6_
+
+- [x] 16. Endless progression & breakthroughs
+  - [x] 16.1 Ascension tiers beyond S-Rank in the header and rank bar; "There is no final rank" note on Ascent
+  - [x] 16.2 Breakthrough catalog with generated milestones; silent backfill for existing saves
+  - [x] 16.3 Breakthrough pop-up (combined list, shard burst, chime, vibration) in the pop-up queue
+  - [x] 16.4 Breakthroughs card on Ascent with next targets and earned history
+- [x] 17. History lists Day 1 first, with a newest-first toggle
