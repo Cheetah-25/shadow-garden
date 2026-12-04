@@ -420,6 +420,7 @@ html.mode-shadow{--cA:#b26bff;--cB:#22d3ee;--cC:#ff8a1f;--cD:#ff3d6e;--t1:178,10
 .lite *,.lite *::before,.lite *::after{box-shadow:none!important;text-shadow:none!important;filter:none!important}
 .lite .mana b,.lite .surge .card,.lite .surge .start{animation:none!important}
 .lite body{background:var(--bg)!important}
+.hsort{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- system windows ---------- */
@@ -560,6 +561,7 @@ html.zone-penalty .toast{background:#1a0a10}
 
  <section class="view" id="v-history" hidden aria-label="History">
   <div class="kv" id="hkv"></div>
+  <div class="hsort"><span class="lab">Order</span><button class="btn" id="histSort" type="button"></button></div>
   <ul class="hist" id="hist"></ul>
  </section>
 
@@ -1036,7 +1038,9 @@ function renderAscent(){
 function renderHistory(){
  $('#hkv').innerHTML=`<div class="card hud hkv-c" style="--mc:var(--cD)"><b>${S.streak}</b><span class="lab">Streak</span></div><div class="card hud hkv-c" style="--mc:var(--gold)"><b>${S.best}</b><span class="lab">Best</span></div><div class="card hud hkv-c" style="--mc:var(--ok)"><b>${S.log.filter(l=>l.clear).length+(S.bonusDay===S.day?1:0)}</b><span class="lab">Cleared</span></div>`;
  const cur={day:S.day,n:nDone(),xp:S.dayXp,clear:S.bonusDay===S.day,now:true};
- $('#hist').innerHTML=[cur,...S.log].map(l=>`<li style="--lc:${l.clear?'var(--ok)':l.now?'var(--cB)':'var(--cD)'}"><span class="d">Day ${l.day}</span><span>${l.n}/${EX.length} quests · +${l.xp} mana${l.now?' · today':''}</span><span class="t ${l.clear?'c':l.now?'':'x'}">${l.clear?'Cleared':l.now?'In progress':'Missed'}</span></li>`).join('');
+ const rows=[cur,...S.log];if(!S.histNew)rows.reverse();
+ $('#histSort').textContent=S.histNew?'Newest first ↓':'Day 1 first ↑';$('#histSort').setAttribute('aria-label','Sort days: currently '+(S.histNew?'newest first':'oldest first'));
+ $('#hist').innerHTML=rows.map(l=>`<li style="--lc:${l.clear?'var(--ok)':l.now?'var(--cB)':'var(--cD)'}"><span class="d">Day ${l.day}</span><span>${l.n}/${EX.length} quests · +${l.xp} mana${l.now?' · today':''}</span><span class="t ${l.clear?'c':l.now?'':'x'}">${l.clear?'Cleared':l.now?'In progress':'Missed'}</span></li>`).join('');
 }
 function renderTabs(){
  $('#tabs').innerHTML=TABS.map(t=>`<button class="tab" data-tab="${t.id}" style="--mc:${TCOL[t.id]}" ${S.tab===t.id?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${t.i}</svg><span class="m">${t.m}</span><span class="s">${t.s}</span>${t.id==='chat'&&unread()?`<span class="tbadge">${Math.min(99,unread())}</span>`:''}</button>`).join('');
@@ -1139,6 +1143,7 @@ const newDay=()=>{const cleared=S.lastClearDay===S.day,had=S.streak;logDay();S.d
 $('#newDayBtn').onclick=newDay;$('#newDayBtn2').onclick=newDay;
 $('#allBtn').onclick=()=>{let g=0;for(const ex of EX)if(!isDone(ex)){if(S.credited[ex.id]!==S.day)g+=ex.xp;setAll(ex.id,true,true)}timers={};runId=null;if(g)toast(`+${g} EXP from all quests`);commit()};
 $('#pace').onchange=e=>{S.pace=+e.target.value||6;save()};
+$('#histSort').onclick=()=>{S.histNew=!S.histNew;save();renderHistory()};
 $('#sndBtn').onclick=()=>{S.sound=!S.sound;save();render()};
 $('#autoBtn').onclick=()=>{S.auto=!S.auto;save();render()};
 $('#liteBtn').onclick=()=>{S.lite=!S.lite;save();render()};
