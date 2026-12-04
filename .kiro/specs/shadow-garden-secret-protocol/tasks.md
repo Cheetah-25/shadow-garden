@@ -94,13 +94,13 @@
   - [ ] 13.3 Record a demo video under 3 minutes
   - [ ] 13.4 Write the Kiro usage section from real Kiro sessions
 
-- [ ] 14. System Window UI
-  - [ ] 14.1 Glass system windows, brackets, scan-lines, blur and Lite fallbacks
-  - [ ] 14.2 Pop-up queue, typewriter, chime and the Daily Quest notification
-  - [ ] 14.3 Daily Protocol quest window with live midnight countdown
-  - [ ] 14.4 Status Window, stat points and the `+` spend buttons
-  - [ ] 14.5 LEVEL UP pop-up with flash and ring
-  - [ ] 14.6 Penalty Zone theme and catch-up quest
+- [x] 14. System Window UI
+  - [x] 14.1 Glass system windows, brackets, scan-lines, blur and Lite fallbacks
+  - [x] 14.2 Pop-up queue, typewriter, chime and the Daily Quest notification
+  - [x] 14.3 Daily Protocol quest window with live midnight countdown
+  - [x] 14.4 Status Window, stat points and the `+` spend buttons
+  - [x] 14.5 LEVEL UP pop-up with flash and ring
+  - [x] 14.6 Penalty Zone theme and catch-up quest
   - Details and requirement links: `.kiro/specs/system-window-ui/tasks.md`
   - _Requirements: see `system-window-ui/requirements.md` R1–R7_
 

@@ -41,7 +41,7 @@ The feature follows the repo steering files (`product.md`, `tech.md`, `structure
 3. WHEN the pop-up opens and Sound is on, the system SHALL play a short synthesized chime (Web Audio, no audio files). IF the browser blocks audio until a user gesture, the chime SHALL play on the first tap or key press while the pop-up is open.
 4. WHEN Sound is off, the system SHALL play no chime.
 5. WHEN `prefers-reduced-motion: reduce` is set, the system SHALL show the full text immediately, with no typewriter and no animation.
-6. The pop-up SHALL be dismissible by a button, by tapping outside it, and by Escape. Dismissing SHALL finish the typewriter first if it is still running.
+6. The pop-up SHALL be dismissible by a button, by tapping outside it, and by Escape. WHILE the typewriter is still running, the button and tapping outside SHALL first show the full text, and the next press closes. Escape SHALL close at once.
 7. The pop-up SHALL be a labelled dialog. Its full text SHALL be available to screen readers at once, not character by character. Focus SHALL move to the dismiss button and return afterwards.
 8. IF another overlay (Awakening, rank-up, level-up) is showing, the notification SHALL wait in a queue and show after it closes.
 9. The pop-up SHALL appear in both Mob and Shadow mode, with self-contained System styling.
