@@ -104,11 +104,11 @@
   - Details and requirement links: `.kiro/specs/system-window-ui/tasks.md`
   - _Requirements: see `system-window-ui/requirements.md` R1–R7_
 
-- [ ] 15. Mana Armory
-  - [ ] 15.1 Lifetime mana and wallet, credit-once mana, state migration
-  - [ ] 15.2 Costume table and costume variables in Shadow Mode
-  - [ ] 15.3 Shadow Armory section, previews, two-tap buy and equip
-  - [ ] 15.4 Ember and frost overlays with Lite and reduced-motion handling
-  - [ ] 15.5 Costume colour in chat badges and presence
+- [x] 15. Mana Armory
+  - [x] 15.1 Lifetime mana and wallet, credit-once mana, state migration
+  - [x] 15.2 Costume table and costume variables in Shadow Mode
+  - [x] 15.3 Shadow Armory section, previews, two-tap buy and equip
+  - [x] 15.4 Ember and frost overlays with Lite and reduced-motion handling
+  - [x] 15.5 Costume colour in chat badges and presence
   - Details and requirement links: `.kiro/specs/mana-armory/tasks.md`
   - _Requirements: see `mana-armory/requirements.md` R1–R6_

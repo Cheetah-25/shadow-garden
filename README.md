@@ -18,6 +18,7 @@ By day it's a forgettable "Background Mob" stretching checklist. Clear every dai
 - **System windows.** In Shadow Mode every card is a translucent navy glass window with a cyan glow, corner brackets and faint scan-lines (blur is off in Lite effects). A typewriter `[ NOTIFICATION ]` announces the Daily Quest on the first open each day, the Daily Protocol card lists each module as `Name [done/target]` with a live countdown to midnight, and a LEVEL UP pop-up flashes when mana crosses a level.
 - **Status Window and stat points.** The Ascent tab shows Level (from total mana), Title (rank), Energy and Mana bars and the FLX / STR / BAL stats. Each level gives 3 points to spend with the `+` buttons.
 - **Penalty Zone.** Miss a day and the app opens in a red theme until a short catch-up quest (20 squats and a 30 s plank) is done.
+- **Mana Armory.** Mana is split into lifetime mana (drives rank and level, never decreases; each exercise pays once per day) and a spendable wallet. The Ascent tab's Shadow Armory sells four original UI costumes with SVG previews: Abyssal Purple (free), Crimson Moon (300, ember overlay), Frost Monarch (600, frost vignette) and Golden Eclipse (1000, needs S-Rank). Buying takes two taps. The equipped costume recolours Shadow Mode only and sets your chat badge colour. Embers and frost respect Lite effects and reduced motion.
 - **Self-contained.** Custom inline SVG poses and rank badges, no external images, progress saved in `localStorage`, works offline.
 
 ## Run it
